@@ -97,6 +97,7 @@ Every buyer facing input of the actor, unchanged. Omitted inputs take the actor'
 | `state_key` | string | Names the saved state. Use one key per schedule, for example competitor-apps-daily |
 | `reset_state` | string | true forgets the reviews returned before, so this run starts over |
 | `include_summary` | string | Default true: one row per app and country store with the rating, rating count, change since the last run, and the stars of the new reviews |
+| `tag_topics` | string | Default false. true adds review_topics (bug, crash, login, pricing, performance, ads, feature_request, support, privacy, update) and topic_matched_terms to each review row, and new_reviews_by_topic_json to each trend row. No extra charge |
 | `language` | string | Language code for Google Play reviews and pages. Default en |
 | `max_charge_usd` | string | Optional. The run stops before it would charge more than this |
 | `proxy_mode` | string | A reliability choice. Default auto |

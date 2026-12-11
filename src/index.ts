@@ -202,7 +202,7 @@ server.registerTool(
   {
     title: "Monitor App Store and Google Play reviews",
     description:
-      "Return App Store and Google Play reviews for the apps you give, by country store, newest first. Give apps as App Store URLs or ids (id618783545) or Google Play URLs or package names (com.Slack). With a state_key, each run returns only reviews not returned by an earlier run with that key. Every review row carries stars, title, text, author, app version, date, helpful votes, the Google Play developer reply, and the developer name, website, and domain. One app_summary row per app and country store gives the app rating, rating count, change since the last run, and the star split of the new reviews. Google Play reviews are per language, so they come back once under the first country. Input with no app comes back as one free row with error_reason input_invalid. A run that does not succeed is returned as an error with its run ID. Read-only; requires an APIFY_TOKEN; Apify charges per review row and per app trend row.",
+      "Return App Store and Google Play reviews for the apps you give, by country store, newest first. Give apps as App Store URLs or ids (id618783545) or Google Play URLs or package names (com.Slack). With a state_key, each run returns only reviews not returned by an earlier run with that key. Every review row carries stars, title, text, author, app version, date, helpful votes, the Google Play developer reply, and the developer name, website, and domain. One app_summary row per app and country store gives the app rating, rating count, change since the last run, and the star split of the new reviews. Optional tag_topics tags each review by topic (bug, crash, login, pricing, and more) and counts new reviews per topic. Google Play reviews are per language, so they come back once under the first country. Input with no app comes back as one free row with error_reason input_invalid. A run that does not succeed is returned as an error with its run ID. Read-only; requires an APIFY_TOKEN; Apify charges per review row and per app trend row.",
     annotations: {
       title: "Monitor App Store and Google Play reviews",
       readOnlyHint: false,
@@ -220,6 +220,7 @@ server.registerTool(
       state_key: z.string().optional().describe("Names the saved state. Use one key per schedule, for example competitor-apps-daily"),
       reset_state: z.enum(["false", "true"]).optional().describe("true forgets the reviews returned before, so this run starts over"),
       include_summary: z.enum(["true", "false"]).optional().describe("Default true: one row per app and country store with the rating, rating count, change since the last run, and the stars of the new reviews"),
+      tag_topics: z.enum(["false", "true"]).optional().describe("Default false. true adds review_topics (bug, crash, login, pricing, performance, ads, feature_request, support, privacy, update) and topic_matched_terms to each review row, and new_reviews_by_topic_json to each trend row. No extra charge"),
       language: z.string().optional().describe("Language code for Google Play reviews and pages. Default en"),
       max_charge_usd: z.string().optional().describe("Optional. The run stops before it would charge more than this"),
       proxy_mode: z.enum(["auto", "direct", "residential"]).optional().describe("A reliability choice. Default auto"),
