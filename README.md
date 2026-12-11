@@ -4,6 +4,8 @@
 
 An MCP server for the Mamba Labs App Store and Google Play Review Monitor actor on Apify. Give it apps. It returns their reviews by country store, newest first, and on a schedule only the reviews posted since the last run.
 
+![App Store and Google Play Review Monitor output sample](docs/screenshots/app-store-google-play-review-monitor.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
